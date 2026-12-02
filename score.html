@@ -119,8 +119,8 @@ h3{font:600 18px Kanit,sans-serif;margin:24px 0 0}
 <label class="opt"><input type="radio" name="major" value="เอกพลศึกษา" checked>เอกพลศึกษา</label>
 <label class="opt"><input type="radio" name="major" value="เอกอื่นๆ">เอกอื่นๆ</label>
 </div>
-<div id="majOther" hidden><input id="majName" type="text" maxlength="60" placeholder="ระบุวิชาเอก" style="margin-top:8px">
-<p class="warn">ค่าเฉลี่ยในหน้านี้มาจาก<b>เอกพลศึกษาเท่านั้น</b> ข้อมูลเอกอื่นจะถูกบันทึกไว้ แต่<b>ไม่นำมารวมคิดค่าเฉลี่ย</b> และผลเทียบจะไม่ตรงกับเอกของคุณ</p></div>
+<div id="majOther" class="fld" hidden><select id="majSel" style="margin-top:8px"><option value="">เลือกวิชาเอก</option><optgroup label="มีค่าเฉลี่ยเอกนี้ให้เทียบ"><option value="ภาษาอังกฤษ">ภาษาอังกฤษ</option><option value="วิทยาศาสตร์">วิทยาศาสตร์ (ทั่วไป)</option><option value="ภาษาไทย">ภาษาไทย</option><option value="คณิตศาสตร์">คณิตศาสตร์</option><option value="สังคมศึกษา">สังคมศึกษา</option><option value="ปฐมวัย">ปฐมวัย</option></optgroup><optgroup label="ข้อมูลยังน้อย ยังเทียบรายเอกไม่ได้"><option>คอมพิวเตอร์</option><option>ภาษาจีน</option><option>ภาษาญี่ปุ่น</option><option>ชีววิทยา</option><option>เคมี</option><option>ฟิสิกส์</option><option>ประถมศึกษา</option><option>ดนตรี</option><option>นาฏศิลป์</option><option>ศิลปศึกษา</option><option>สุขศึกษา</option><option>เกษตร</option><option>อุตสาหกรรมศิลป์</option><option>บรรณารักษ์</option><option value="__other">อื่นๆ (พิมพ์เอง)</option></optgroup></select><input id="majName" type="text" maxlength="60" placeholder="พิมพ์ชื่อวิชาเอก" style="margin-top:8px" hidden>
+<p class="warn" id="majWarn">ค่าเฉลี่ยในหน้านี้มาจาก<b>เอกพลศึกษาเท่านั้น</b> ข้อมูลเอกอื่นจะถูกบันทึกไว้ แต่<b>ไม่นำมารวมคิดค่าเฉลี่ย</b> และผลเทียบจะไม่ตรงกับเอกของคุณ</p></div>
 </div>
 <div class="fld full">
 <div class="score">
@@ -169,8 +169,8 @@ h3{font:600 18px Kanit,sans-serif;margin:24px 0 0}
 <p class="num" id="num"></p>
 <p class="post" id="post"></p>
 </div>
-<div class="pod" id="pod"></div>
-<div class="camp" id="camp">
+<div class="pod pe" id="pod"></div>
+<div class="camp pe" id="camp">
 <p class="ct">อยากลุยต่อกับเราปี 70?</p>
 <p class="cs">มาเข้าแคมป์ครูพละ 70<br>แล้วลุยไปด้วยกัน 💪</p>
 <a class="cb" href="https://www.facebook.com/share/g/1CZRi1E2e8/" target="_blank" rel="noopener">เข้ากลุ่มแคมป์ครูพละ 70</a>
@@ -178,18 +178,28 @@ h3{font:600 18px Kanit,sans-serif;margin:24px 0 0}
 </div>
 <h3>ผ่านเกณฑ์ 60% ไหม</h3>
 <div class="chips c3" id="pass"></div>
-<h3>ต้องเพิ่มแต่ละภาคอีกเท่าไหร่ ถึงจะเท่าลำดับ 1–3</h3>
-<div class="chips" id="gap"></div>
-<h3>วิชาเอกของคุณ ยากขนาดไหน</h3>
+<h3 class="pe">ต้องเพิ่มแต่ละภาคอีกเท่าไหร่ ถึงจะเท่าลำดับ 1–3</h3>
+<div class="chips pe" id="gap"></div>
+<div id="om" hidden>
+<h3 id="omh"></h3>
+<div class="chips" id="omgap"></div>
+<h3 id="omh2"></h3>
 <div class="mj">
+<div class="mjbig"><div class="t">เปอร์เซ็นไทล์ในเอกเดียวกัน</div><div class="v" id="ompct"></div><div class="s" id="ompcts"></div></div>
+<div class="mjbig"><div class="t">คะแนนรวมต่ำสุดที่ขึ้นบัญชี</div><div class="v" id="ommin"></div><div class="s" id="ommins"></div></div>
+</div>
+<p class="note" id="omnote"></p>
+</div>
+<h3 class="pe">วิชาเอกของคุณ ยากขนาดไหน</h3>
+<div class="mj pe">
 <div class="mjbig"><div class="t">เปอร์เซ็นไทล์</div><div class="v" id="pct"></div><div class="s" id="pcts"></div></div>
 <div class="mjbig"><div class="t" id="fewt"></div><div class="v" id="few"></div><div class="s" id="fewn"></div></div>
 </div>
-<div class="chips c3" id="cmp"></div>
-<div class="hist" id="hist" aria-label="การกระจายคะแนนวิชาเอก"></div>
-<div class="hax"><span style="left:0.98%">40</span><span style="left:20.59%">50</span><span style="left:40.2%">60</span><span style="left:59.8%">70</span><span style="left:79.41%">80</span><span class="tp" style="left:99.02%">93</span></div>
-<p class="hcap" id="hcap"></p>
-<p class="note">ค่าเฉลี่ยจากคะแนนที่ผู้สอบแจ้งผ่านแบบฟอร์มของครูพัด ณ 1 ธ.ค. 2569 21.50 น. (ขึ้นบัญชีและแจ้งครบทุกภาค 457 คน · ลำดับ 1–3 มี 22 คน · คะแนนวิชาเอก 866 คน) ลำดับนับแยกในแต่ละเขต คะแนนที่ต้องใช้จริงจึงต่างกันไปตามเขตและจำนวนผู้สมัคร ใช้เป็นแนวทางเตรียมสอบ ไม่ใช่การรับประกันผล</p>
+<div class="chips c3 pe" id="cmp"></div>
+<div class="hist pe" id="hist" aria-label="การกระจายคะแนนวิชาเอก"></div>
+<div class="hax pe"><span style="left:0.98%">40</span><span style="left:20.59%">50</span><span style="left:40.2%">60</span><span style="left:59.8%">70</span><span style="left:79.41%">80</span><span class="tp" style="left:99.02%">93</span></div>
+<p class="hcap pe" id="hcap"></p>
+<p class="note pe">ค่าเฉลี่ยจากคะแนนที่ผู้สอบแจ้งผ่านแบบฟอร์มของครูพัด ณ 1 ธ.ค. 2569 21.50 น. (ขึ้นบัญชีและแจ้งครบทุกภาค 457 คน · ลำดับ 1–3 มี 22 คน · คะแนนวิชาเอก 866 คน) ลำดับนับแยกในแต่ละเขต คะแนนที่ต้องใช้จริงจึงต่างกันไปตามเขตและจำนวนผู้สมัคร ใช้เป็นแนวทางเตรียมสอบ ไม่ใช่การรับประกันผล</p>
 </section>
 
 </div></main>
@@ -204,6 +214,8 @@ const TOP=B[0],PASS={a:120,b:120,c:60},CDEF=95,LO=300,HI=440;
 const GROUPS=[{k:"ลำดับ 1–3",s:"บรรจุแน่นอน",v:414.11},{k:"ลำดับ 4–10",s:"",v:396.98},{k:"ลำดับ 11+",s:"",v:375.31},{k:"ต่ำสุดที่ติด",s:"",v:338.33}];
 const MAJC={33:1,43:1,45:1,46:1,47:1,48:2,49:2,50:7,51:4,52:6,53:6,54:9,55:8,56:21,57:23,58:28,59:26,60:33,61:55,62:36,63:48,64:64,65:46,66:60,67:46,68:55,69:65,70:37,71:32,72:33,73:21,74:27,75:16,76:9,77:8,78:8,79:3,80:4,81:2,82:3,83:2,84:1,85:1,86:2,88:1,93:1};const MAJ=Object.entries(MAJC).flatMap(([k,v])=>Array(v).fill(+k)).sort((a,b)=>a-b);
 const MAVG=MAJ.reduce((x,y)=>x+y,0)/MAJ.length,MOK=67.52,HLO=40,HHI=88,MTOP=93;
+// ค่าเฉลี่ยเอกอื่น: เฉพาะคนขึ้นบัญชี (n) จากชีตเว็บ ณ 2 ธ.ค. 2569 08.47 น. · mc = จำนวนคนต่อคะแนนวิชาเอก (ทุกคนที่กรอกครบ)
+const OM={"ภาษาอังกฤษ":{"n":66,"t":387.15,"a":141.98,"b":151.35,"m":64.23,"c":93.81,"min":340,"mc":{"40":1,"42":1,"44":1,"45":2,"46":2,"47":1,"48":1,"49":1,"50":1,"51":2,"52":2,"53":3,"54":5,"55":1,"56":1,"57":1,"58":1,"60":2,"61":2,"63":1,"64":2,"66":3,"68":2,"69":4,"71":1,"72":3,"73":1,"74":2,"75":2,"77":3,"78":1,"79":1,"80":3,"82":2,"85":1,"87":1,"90":1,"93":1,"94":1}},"วิทยาศาสตร์":{"n":61,"t":365.14,"a":135.2,"b":135.61,"m":47.16,"c":94.34,"min":336,"mc":{"33":2,"35":1,"36":2,"38":4,"40":1,"41":3,"42":2,"43":3,"44":1,"45":2,"46":5,"47":5,"48":4,"49":4,"50":2,"51":7,"52":2,"53":2,"54":4,"55":1,"57":1,"60":1,"61":2,"67":1}},"ภาษาไทย":{"n":46,"t":373.8,"a":134.46,"b":145.65,"m":58.22,"c":93.69,"min":344.33,"mc":{"42":1,"43":1,"45":1,"49":3,"50":4,"51":3,"53":5,"54":3,"55":1,"56":1,"57":4,"58":1,"59":1,"61":1,"62":1,"63":2,"64":2,"65":2,"68":1,"70":2,"72":4,"77":1,"80":1,"85":1}},"คณิตศาสตร์":{"n":38,"t":371.07,"a":140.79,"b":135.76,"m":46.11,"c":94.52,"min":341.67,"mc":{"32":2,"34":2,"35":1,"38":4,"39":2,"40":4,"41":1,"42":2,"43":4,"44":2,"45":1,"48":2,"49":1,"52":1,"55":2,"56":1,"57":2,"59":1,"62":1,"64":1,"73":1,"78":1}},"สังคมศึกษา":{"n":36,"t":363.02,"a":133.86,"b":136.86,"m":48.47,"c":92.3,"min":334,"mc":{"36":2,"38":2,"40":2,"41":1,"43":1,"44":2,"45":1,"46":2,"47":3,"48":2,"49":1,"50":3,"51":1,"52":4,"53":1,"55":3,"56":3,"62":1,"65":1}},"ปฐมวัย":{"n":30,"t":387.84,"a":131.5,"b":160.93,"m":74.23,"c":95.41,"min":357.33,"mc":{"63":1,"65":1,"69":3,"70":2,"71":2,"72":4,"73":1,"74":3,"75":2,"76":1,"77":3,"78":2,"80":1,"81":1,"82":1,"85":1,"86":1}}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const f1=x=>(Math.round(x*100)/100).toLocaleString("th-TH",{maximumFractionDigits:2});
@@ -214,6 +226,9 @@ const hpx=v=>Math.round(24+Math.max(0,Math.min(1,(v-LO)/(HI-LO)))*170);
 const chip=(t,v,s,cls)=>`<div class="chip"><div class="t">${t}</div><div class="v ${cls}">${v}</div><div class="s">${s}</div></div>`;
 // "ไม่ได้เป็นสมาชิก" ตัดตัวเลือกอื่น
 document.querySelectorAll("input[name=major]").forEach(x=>x.addEventListener("change",()=>{$("majOther").hidden=x.value!=="เอกอื่นๆ"||!x.checked}));
+const WPE=$("majWarn").innerHTML;
+$("majSel").addEventListener("change",()=>{const v=$("majSel").value,o=OM[v];$("majName").hidden=v!=="__other";$("majSel").classList.remove("err");
+ $("majWarn").innerHTML=o?`จะเทียบกับค่าเฉลี่ย<b>คนขึ้นบัญชีเอก${esc(v)}</b> ${o.n} คน ข้อมูลยังน้อย ตัวเลขอาจขยับเมื่อมีคนกรอกเพิ่ม · ยังไม่มีข้อมูลลำดับ 1–3 ของเอกนี้`:WPE});
 const memBoxes=[...document.querySelectorAll("#mem input")];
 memBoxes.forEach(x=>x.addEventListener("change",()=>{if(!x.checked)return;if(x.id==="memno")memBoxes.forEach(y=>{if(y!==x)y.checked=false});else $("memno").checked=false}));
 
@@ -222,7 +237,7 @@ let SC=null;
 function readScores(){
  const errs=[];
  const major=document.querySelector('input[name=major]:checked').value;
- let majName="";if(major==="เอกอื่นๆ"){majName=$("majName").value.trim();$("majName").classList.toggle("err",!majName);if(!majName)errs.push($("majName"))}
+ let majName="";if(major==="เอกอื่นๆ"){const sv=$("majSel").value;if(!sv){$("majSel").classList.add("err");errs.push($("majSel"))}else if(sv==="__other"){majName=$("majName").value.trim();$("majName").classList.toggle("err",!majName);if(!majName)errs.push($("majName"))}else majName=sv}
  const a=nv("a",true,errs),b=nv("b",true,errs),m=nv("m",true,errs),c=nv("c",false,errs);
  return {errs,d:{major,majName,a,b,m,c}};
 }
@@ -261,12 +276,38 @@ $("frm").addEventListener("submit",async e=>{
  $("saveT").textContent=st==="ok"?"บันทึกข้อมูลแล้ว ✓":st==="fail"?"บันทึกไม่สำเร็จ แต่ดูผลได้":"";
  $("saveT").className=st==="ok"?"saved":"";
  $("whoT").textContent=`${d.name} · ${d.zone}`;
- $("otherWarn").hidden=d.major!=="เอกอื่นๆ";
- render(d);
+ const om=d.major==="เอกอื่นๆ"&&OM[d.majName];
+ $("otherWarn").hidden=d.major!=="เอกอื่นๆ"||!!om;
+ document.querySelectorAll("#out .pe").forEach(e=>e.hidden=!!om);$("om").hidden=!om;
+ if(om)renderOM(d,om);else render(d);
  $("frm").hidden=true;$("out").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
 });
 $("edit").addEventListener("click",()=>{$("out").hidden=true;$("f1").hidden=false;window.scrollTo({top:0,behavior:"smooth"})});
 
+function renderOM({a,b,m,c,majName},o){
+ const est=c==null,cc=est?Math.round(o.c):c,t=a+b+cc,N=$("num");
+ const failA=a<PASS.a,failB=b<PASS.b,failC=!est&&c<PASS.c;
+ if(failA||failB||failC){
+  const need=failA?PASS.a-a:failB?PASS.b-b:PASS.c-c,which=failA?"ภาค ก":failB?"ภาค ข":"ภาค ค";
+  $("pre").textContent=`ยังไม่ผ่านเกณฑ์ ${which} ต้องเพิ่มอีก`;N.textContent=r0(need);N.className="num";$("post").textContent="คะแนน ถึงจะผ่าน 60%";
+ }else if(t>=o.t){
+  $("pre").textContent=`คะแนนรวมสูงกว่าค่าเฉลี่ยคนขึ้นบัญชีเอก${majName}`;N.textContent="+"+Math.floor(t-o.t);N.className="num ok";$("post").textContent="คะแนน 🎉";
+ }else{
+  $("pre").textContent=`ต่ำกว่าค่าเฉลี่ยคนขึ้นบัญชีเอก${majName}อีก`;N.textContent=r0(o.t-t);N.className="num";$("post").textContent=`คะแนน (ค่าเฉลี่ยรวม ${f1(o.t)}${est?` · ภาค ค ใช้ ${cc}`:""})`;
+ }
+ const pc=(k,v,th)=>v>=th?chip(k,"ผ่าน ✓",`เกณฑ์ ${th}`,"ok"):chip(k,"ขาด "+r0(th-v),`เกณฑ์ ${th}`,"bad");
+ $("pass").innerHTML=pc("ภาค ก",a,PASS.a)+pc("ภาค ข",b,PASS.b)+(est?chip("ภาค ค","–","ยังไม่ได้กรอก",""):pc("ภาค ค",c,PASS.c));
+ $("omh").textContent=`เทียบแต่ละภาคกับค่าเฉลี่ยคนขึ้นบัญชีเอก${majName}`;
+ const gc=(k,v,tv)=>{const d=Math.round((v-tv)*100)/100;return chip(k,(d>=0?"+":"")+f1(d),`เฉลี่ย ${f1(tv)}`,d>=0?"ok":"need")};
+ $("omgap").innerHTML=gc("ภาค ก",a,o.a)+gc("ภาค ข",b,o.b)+gc("วิชาเอก",m,o.m)+(est?"":gc("ภาค ค",c,o.c));
+ $("omh2").textContent=`วิชาเอกของคุณ เทียบกับคนสอบเอก${majName}`;
+ const ms=Object.entries(o.mc).flatMap(([k,v])=>Array(v).fill(+k)),L=ms.length;
+ const mr=Math.round(m),lo=ms.filter(x=>x<mr).length,eq=ms.filter(x=>x===mr).length;
+ const pct=Math.min(99,Math.max(1,Math.round((lo+eq/2)/L*100)));
+ $("ompct").textContent=pct;$("ompcts").textContent=`เก่งกว่า ${pct}% จาก ${L} คน`;
+ $("ommin").textContent=f1(o.min);$("ommins").textContent=t>=o.min?"คะแนนรวมคุณถึงระดับนี้แล้ว ✓":`คะแนนรวมคุณยังขาด ${r0(o.min-t)}`;
+ $("omnote").textContent=`ค่าเฉลี่ยจากผู้สอบเอก${majName}ที่ขึ้นบัญชีแล้วและแจ้งคะแนนครบผ่านเว็บนี้ ${o.n} คน (ณ 2 ธ.ค. 2569) ข้อมูลยังน้อยและคนที่มากรอกส่วนใหญ่ขึ้นบัญชีแล้ว ตัวเลขจึงใช้ดูคร่าวๆ ยังบอกไม่ได้ว่าต้องได้เท่าไหร่ถึงจะได้บรรจุแน่นอน ลำดับนับแยกในแต่ละเขต ใช้เป็นแนวทางเตรียมสอบ ไม่ใช่การรับประกันผล`;
+}
 function render({a,b,m,c}){
  const est=c==null,cc=est?CDEF:c,t=a+b+cc;
  const failA=a<PASS.a,failB=b<PASS.b,failC=!est&&c<PASS.c,N=$("num");
